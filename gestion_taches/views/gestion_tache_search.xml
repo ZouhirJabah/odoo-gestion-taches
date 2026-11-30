@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_gestion_tache_search" model="ir.ui.view">
+        <field name="name">gestion.tache.search</field>
+        <field name="model">gestion.tache</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher des tâches">
+
+                <field name="name" string="Tâche"
+                    filter_domain="['|', ('name', 'ilike', self), ('description', 'ilike', self)]" />
+                <field name="user_id" />
+                <field name="priorite" />
+
+                <filter name="my_tasks" string="Mes tâches"
+                    domain="[('user_id', '=', uid)]" />
+                <separator />
+
+                <filter name="state_todo" string="À faire"
+                    domain="[('state', '=', 'todo')]" />
+                <filter name="state_progress" string="En cours"
+                    domain="[('state', '=', 'progress')]" />
+                <filter name="state_done" string="Terminées"
+                    domain="[('state', '=', 'done')]" />
+                <filter name="state_cancel" string="Annulées"
+                    domain="[('state', '=', 'cancel')]" />
+                <separator />
+
+                <filter name="late" string="En retard"
+                    domain="[('date_echeance', '&lt;', context_today().strftime('%Y-%m-%d')),
+                                 ('state', 'in', ['todo', 'progress'])]" />
+                <filter name="due_7days" string="Échéance dans 7 jours"
+                    domain="[('date_echeance', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                                 ('date_echeance', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))]" />
+                <separator />
+
+                <filter name="high_prio" string="Priorité haute"
+                    domain="[('priorite', '=', '2')]" />
+                <filter name="inactive" string="Archivées"
+                    domain="[('active', '=', False)]" />
+
+                <filter name="group_state" string="Statut"
+                    context="{'group_by': 'state'}" />
+                <filter name="group_user" string="Responsable"
+                    context="{'group_by': 'user_id'}" />
+                <filter name="group_prio" string="Priorité"
+                    context="{'group_by': 'priorite'}" />
+                <filter name="group_echeance" string="Échéance (mois)"
+                    context="{'group_by': 'date_echeance:month'}" />
+
+            </search>
+        </field>
+    </record>
+
+</odoo>

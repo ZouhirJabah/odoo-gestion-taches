@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gestion_tache_list_hr" model="ir.ui.view">
+        <field name="name">gestion.tache.list.hr</field>
+        <field name="model">gestion.tache</field>
+        <field name="inherit_id" ref="view_gestion_tache_list" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="employee_id" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_gestion_tache_form_hr" model="ir.ui.view">
+        <field name="name">gestion.tache.form.hr</field>
+        <field name="model">gestion.tache</field>
+        <field name="inherit_id" ref="view_gestion_tache_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="employee_id"
+                    options="{'no_create': True, 'no_open': True}" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_gestion_tache_search_hr" model="ir.ui.view">
+        <field name="name">gestion.tache.search.hr</field>
+        <field name="model">gestion.tache</field>
+        <field name="inherit_id" ref="view_gestion_tache_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='priorite']" position="after">
+                <field name="employee_id" />
+            </xpath>
+            <xpath expr="//filter[@name='group_echeance']" position="after">
+                <filter name="group_employee" string="Employé"
+                    context="{'group_by': 'employee_id'}" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_gestion_tache_kanban_hr" model="ir.ui.view">
+        <field name="name">gestion.tache.kanban.hr</field>
+        <field name="model">gestion.tache</field>
+        <field name="inherit_id" ref="view_gestion_tache_kanban" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="employee_id" class="text-muted" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_form_gestion_tache" model="ir.ui.view">
+        <field name="name">hr.employee.form.gestion.tache</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_gestion_taches" type="object"
+                    class="oe_stat_button" icon="fa-tasks"
+                    groups="gestion_taches.group_tache_user">
+                    <field name="gestion_tache_count" widget="statinfo"
+                        string="Tâches" />
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

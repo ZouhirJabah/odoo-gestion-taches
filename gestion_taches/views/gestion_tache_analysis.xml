@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_gestion_tache_graph" model="ir.ui.view">
+        <field name="name">gestion.tache.graph</field>
+        <field name="model">gestion.tache</field>
+        <field name="arch" type="xml">
+            <graph string="Tâches par statut" type="bar" stacked="True">
+                <field name="state" type="row"/>
+                <field name="user_id" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_gestion_tache_pivot" model="ir.ui.view">
+        <field name="name">gestion.tache.pivot</field>
+        <field name="model">gestion.tache</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des tâches">
+                <field name="user_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+</odoo>

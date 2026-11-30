@@ -1,0 +1,9 @@
+.o_list_renderer .o_data_row.text-danger > td {
+    background-color: #fde8e8;
+}
+.o_list_renderer .o_data_row.text-success > td {
+    background-color: #e6f4ea;
+}
+.o_list_renderer .o_data_row.text-muted > td {
+    background-color: #f1f1f1;
+}
