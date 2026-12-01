@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <menuitem id="menu_taches_root" name="Mes Tâches" sequence="10" />
-    <menuitem id="menu_tache" name="Tâches" parent="menu_taches_root" action="action_tache"
-        sequence="1" />
-</odoo>
+<menuitem id="menu_gestion_taches_root"
+    name="Gestion des tâches"
+    sequence="10"
+    web_icon="gestion_taches,static/description/icon.png"
+    groups="gestion_taches.group_tache_user" />

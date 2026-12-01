@@ -14,6 +14,9 @@
         'views/gestion_tache_analysis.xml',
         'views/gestion_tache_kanban.xml',
         'views/gestion_tache_hr.xml',
+    ], 
+    'demo': [
+        'demo/demo.xml',
     ],
     'assets': {
         'web.assets_backend': [
