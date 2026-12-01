@@ -4,7 +4,6 @@ Ce dépôt contient un module personnalisé pour Odoo 20. Il a été développé
 
 ## 📦 Contenu du dépôt
 *   `gestion_taches/` : Le module Odoo complet (modèles, vues, sécurité, données de démo).
-*   `views/` : (Optionnel) Vues supplémentaires si vous en avez créées en dehors du module.
 
 ## 🚀 Installation rapide
 1. Clonez ce dépôt dans votre dossier `custom_addons`.
@@ -12,4 +11,4 @@ Ce dépôt contient un module personnalisé pour Odoo 20. Il a été développé
 3. Redémarrez Odoo, allez dans **Applications** et installez le module **Gestion des Tâches**.
 
 ## 👤 Auteur
-*   **Zouhair Jabah** - [GitHub](https://github.com/ZouhirJabah)
+*   **Zouhair Jabah**

@@ -27,7 +27,8 @@ Un module Odoo 20 personnalisé pour la gestion de tâches d'équipe avec des wo
 
 ## 👤 Auteur
 
-*   **Zouhair Jabah** - [GitHub](https://github.com/ZouhirJabah) 
+*   **Zouhair Jabah**
+
 ## 📄 Licence
 
 Ce projet est sous licence LGPL-3.0. Voir le fichier `LICENSE` pour plus de détails.
