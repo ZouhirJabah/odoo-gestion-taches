@@ -12,4 +12,4 @@ Ce dépôt contient un module personnalisé pour Odoo 20. Il a été développé
 3. Redémarrez Odoo, allez dans **Applications** et installez le module **Gestion des Tâches**.
 
 ## 👤 Auteur
-*   **Zouhair Jabah** - [GitLab](https://gitlab.com/ZouhirJ) / [GitHub](https://github.com/ZouhirJabah)
+*   **Zouhair Jabah** - [GitHub](https://github.com/ZouhirJabah)
