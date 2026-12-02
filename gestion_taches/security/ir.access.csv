@@ -1,3 +1,3 @@
 id,name,model_id,group_id/id,operation,domain
-access_gestion_tache_user,gestion.tache.user,gestion.tache,group_tache_user,crud,"[('user_id', '=', user.id)]"
-access_gestion_tache_manager,gestion.tache.manager,gestion.tache,group_tache_manager,crud,
+access_gestion_tache_user,gestion.tache.user,gestion.tache,gestion_taches.group_tache_user,crud,"[('employee_id.user_id', '=', user.id)]"
+access_gestion_tache_manager,gestion.tache.manager,gestion.tache,gestion_taches.group_tache_manager,crud,

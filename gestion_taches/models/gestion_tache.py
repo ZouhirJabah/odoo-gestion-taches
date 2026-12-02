@@ -8,7 +8,7 @@ class GestionTache(models.Model):
     _order = 'priorite desc, date_echeance, id desc'
 
     name = fields.Char(string='Titre', required=True)
-
+    company_id = fields.Many2one('res.company', string='Company', default=lambda self: self.env.company)
     description = fields.Text(string='Description')
     date_echeance = fields.Date(string="Date d'échéance")
     priorite = fields.Selection(

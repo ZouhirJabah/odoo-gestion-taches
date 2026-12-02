@@ -69,7 +69,7 @@
     <menuitem id="menu_gestion_taches_root"
         name="Gestion des tâches"
         sequence="10"
-        groups="gestion_taches.group_tache_user" />
+    />
 
     <menuitem id="menu_gestion_taches_list"
         name="Tâches"

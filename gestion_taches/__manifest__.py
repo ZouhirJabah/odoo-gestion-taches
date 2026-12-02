@@ -14,6 +14,7 @@
         'views/gestion_tache_analysis.xml',
         'views/gestion_tache_kanban.xml',
         'views/gestion_tache_hr.xml',
+        'report/report_tache.xml',
     ], 
     'demo': [
         'demo/demo.xml',
