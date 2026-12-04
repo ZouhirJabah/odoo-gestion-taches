@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tache_tree_in_projet" model="ir.ui.view">
+        <field name="name">gestion.tache.list.in.projet</field>
+        <field name="model">gestion.tache</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="state"/>
+                <field name="date_echeance"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_projet_form" model="ir.ui.view">
+        <field name="name">gestion.projet.form</field>
+        <field name="model">gestion.projet</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom du projet..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_debut"/>
+                            <field name="date_fin"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Tâches du projet">
+                            <field name="tache_ids" context="{'list_view_ref': 'gestion_projets.view_tache_tree_in_projet'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_projet_tree" model="ir.ui.view">
+        <field name="name">gestion.projet.list</field>
+        <field name="model">gestion.projet</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_projet" model="ir.actions.act_window">
+        <field name="name">Projets</field>
+        <field name="res_model">gestion.projet</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_projet_root_v2" 
+    name="Gestion des Projets" 
+    sequence="20" 
+    action="action_projet"
+    web_icon="gestion_projets,static/description/icon.jpg"/>
+</odoo>
