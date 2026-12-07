@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="external_layout_standard" inherit_id="web.external_layout_standard">
-        <xpath expr="//div[hasclass('company_address')]" position="attributes">
-            <attribute name="t-if">False</attribute>
-        </xpath>
-    </template>
     <record id="action_report_tache" model="ir.actions.report">
         <field name="name">Fiche de Tâche</field>
         <field name="model">gestion.tache</field>

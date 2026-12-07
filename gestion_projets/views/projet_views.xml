@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="view_tache_list_inherit_projet" model="ir.ui.view">
+        <field name="name">gestion.tache.list.inherit.projet</field>
+        <field name="model">gestion.tache</field>
+        <field name="inherit_id" ref="gestion_taches.view_gestion_tache_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='name']" position="after">
+                <field name="projet_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_tache_form_inherit_projet" model="ir.ui.view">
+        <field name="name">gestion.tache.form.inherit.projet</field>
+        <field name="model">gestion.tache</field>
+        <field name="inherit_id" ref="gestion_taches.view_gestion_tache_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="projet_id"/>
+            </xpath>
+        </field>
+    </record>
+
     <record id="view_tache_tree_in_projet" model="ir.ui.view">
         <field name="name">gestion.tache.list.in.projet</field>
         <field name="model">gestion.tache</field>
@@ -7,8 +29,11 @@
             <list>
                 <field name="name"/>
                 <field name="employee_id"/>
-                <field name="state"/>
+                <field name="user_id"/>
+                <field name="priorite"/>
+                <field name="state" widget="badge"/>
                 <field name="date_echeance"/>
+                <field name="description"/>
             </list>
         </field>
     </record>
@@ -59,9 +84,10 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_projet_root_v2" 
-    name="Gestion des Projets" 
-    sequence="20" 
-    action="action_projet"
-    web_icon="gestion_projets,static/description/icon.jpg"/>
+    <menuitem id="menu_projet_root_v2"
+              name="Gestion des Projets"
+              sequence="20"
+              web_icon="gestion_projets,static/description/icon.png"/>
+    
+
 </odoo>
