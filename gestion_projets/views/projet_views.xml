@@ -44,6 +44,14 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    <button name="action_view_taches" 
+                            type="object" 
+                            class="oe_stat_button" 
+                            icon="fa-tasks">
+                    <field name="tache_count" widget="statinfo" string="Tâches"/>
+                    </button>
+                    </div>
                     <div class="oe_title">
                         <h1><field name="name" placeholder="Nom du projet..."/></h1>
                     </div>
@@ -77,11 +85,43 @@
             </list>
         </field>
     </record>
+    <record id="view_projet_kanban" model="ir.ui.view">
+        <field name="name">gestion.projet.kanban</field>
+        <field name="model">gestion.projet</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+                <field name="tache_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="text-muted" t-if="record.date_debut.raw_value">
+                                    <i class="fa fa-calendar"/> <field name="date_debut"/> - <field name="date_fin"/>
+                                </div>
+                                <div class="mt-2">
+                                    <span class="badge rounded-pill text-bg-info">
+                                        <i class="fa fa-tasks"/> <field name="tache_count"/> Tâche(s)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
 
     <record id="action_projet" model="ir.actions.act_window">
         <field name="name">Projets</field>
         <field name="res_model">gestion.projet</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,kanban</field>
     </record>
 
     <menuitem id="menu_projet_root_v2"
