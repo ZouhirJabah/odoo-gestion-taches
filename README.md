@@ -1,4 +1,4 @@
-# Module Odoo 20 : Gestion des Tâches
+# Module Odoo 20 : Gestion des Tâches et Projets
 
 Ce dépôt contient un module personnalisé pour Odoo 20. Il a été développé pour illustrer les bonnes pratiques de développement Odoo (architecture MVC, sécurité, vues, tests).
 
@@ -8,7 +8,7 @@ Ce dépôt contient un module personnalisé pour Odoo 20. Il a été développé
 ## 🚀 Installation rapide
 1. Clonez ce dépôt dans votre dossier `custom_addons`.
 2. Ajoutez le chemin `custom_addons` dans votre fichier `odoo.conf`.
-3. Redémarrez Odoo, allez dans **Applications** et installez le module **Gestion des Tâches**.
+3. Redémarrez Odoo, allez dans **Applications** et installez le module **Gestion des Tâches** et **Gestion des Projets**.
 
 ## 👤 Auteur
 *   **Zouhair Jabah**
