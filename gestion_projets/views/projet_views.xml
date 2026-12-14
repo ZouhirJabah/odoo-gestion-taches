@@ -127,6 +127,7 @@
     <menuitem id="menu_projet_root_v2"
               name="Gestion des Projets"
               sequence="20"
+              action="action_projet"
               web_icon="gestion_projets,static/description/icon.png"/>
     
 

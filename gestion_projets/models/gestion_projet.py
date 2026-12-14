@@ -1,6 +1,5 @@
 from odoo import api, fields, models
 
-
 class GestionProjet(models.Model):
     _name = 'gestion.projet'
     _description = 'Projet de gestion projet'

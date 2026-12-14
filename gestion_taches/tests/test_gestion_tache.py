@@ -32,7 +32,6 @@ class TestGestionTache(TransactionCase):
         cls.tache_a = cls.Tache.create({'name': 'Tâche A', 'user_id': cls.user_a.id})
         cls.tache_b = cls.Tache.create({'name': 'Tâche B', 'user_id': cls.user_b.id})
 
-    # --- champ calculé en_retard -------------------------------------
     def test_en_retard_vrai_si_echeance_passee(self):
         passe = fields.Date.context_today(self.tache_a) - timedelta(days=3)
         tache = self.Tache.create({'name': 'Retard', 'date_echeance': passe, 'state': 'todo'})
