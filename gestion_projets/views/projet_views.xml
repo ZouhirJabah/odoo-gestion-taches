@@ -118,10 +118,22 @@
         </field>
     </record>
 
+    <record id="view_projet_calendar" model="ir.ui.view">
+        <field name="name">gestion.projet.calendar</field>
+        <field name="model">gestion.projet</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendar des Projets" date_start="date_debut" date_stop="date_fin" mode="month" color="state">
+                        <field name="name"/>
+                        <field name="state"/>
+                        <field name="date_debut"/>
+                        <field name="date_fin"/>
+                    </calendar>
+        </field>
+    </record>
     <record id="action_projet" model="ir.actions.act_window">
         <field name="name">Projets</field>
         <field name="res_model">gestion.projet</field>
-        <field name="view_mode">list,form,kanban</field>
+        <field name="view_mode">list,form,kanban,calendar</field>
     </record>
 
     <menuitem id="menu_projet_root_v2"
